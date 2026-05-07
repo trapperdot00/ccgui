@@ -3,6 +3,7 @@ local Point  = require("Point")
 
 local Mark      = require("Mark")
 local Rectangle = require("Rectangle")
+local Function  = require("Function")
 
 local function main()
 	local monitor = peripheral.find("monitor")
@@ -16,23 +17,21 @@ local function main()
 	local screen = Screen:new(monitor)
 	local center_x = math.floor(screen:width() / 2)
 	local center_y = math.floor(screen:height() / 2)
-	print(center_x, center_y)
-	read()
 
-	local rect = Rectangle:new(Point:new(1, 1), screen:width() - 2, screen:height() - 2)
-	screen:attach(rect)
+	local func = Function:new(
+		Point:new(center_x, 2*center_y),
+		function(x) return x*x end,
+		-center_x, center_x,
+		1,
+		0.05
+	)
 
+	screen:attach(func)
 	screen:draw()
 	read()
 
-	rect:move_by(Point:new(1, 1))
-	rect:set_width(rect:width() - 2)
-	rect:set_height(rect:height() - 2)
-	screen:draw()
-	read()
-
+	f:del()
 	screen:del()
-	rect:del()
 end
 
 main()
