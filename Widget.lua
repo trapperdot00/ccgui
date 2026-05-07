@@ -8,7 +8,11 @@ Widget.__index = Widget
 --
 -- Widget:attach(screen)
 -- Widget:detach(screen)
+--
+-- Widget:paint(pos, char)
 -- Widget:draw()
+--
+-- ======================
 
 function Widget:new(pos)
 	return setmetatable({
