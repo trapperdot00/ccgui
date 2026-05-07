@@ -3,8 +3,8 @@ Point.__index = Point
 
 function Point:new(x, y)
 	return setmetatable({
-		x = x,
-		y = y,
+		x = math.floor(x),
+		y = math.floor(y),
 	}, Point)
 end
 

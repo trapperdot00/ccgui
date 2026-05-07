@@ -16,7 +16,7 @@ function Mark:new(pos)
 end
 
 function Mark:draw()
-	self:paint(self.pos(), 'x')
+	self:paint(self:pos(), 'x')
 end
 
 return Mark

@@ -55,7 +55,6 @@ function Screen:detach(widget)
 	widget:detach(self)
 	for i = 1, #self.widgets_ do
 		if self.widgets_[i] == widget then
-			print('a')
 			table.remove(self.widgets_, i)
 			break
 		end
