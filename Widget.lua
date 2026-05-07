@@ -6,10 +6,11 @@ Widget.__index = Widget
 -- Widget:new(pos)
 -- Widget:del()
 --
--- Widget:get_pos()
+-- Widget:pos()
 -- Widget:move_to(absolute_pos)
 -- Widget:move_by(relative_pos)
 --
+-- Widget:screen()
 -- Widget:attach(screen)
 -- Widget:detach(screen)
 --
@@ -20,50 +21,54 @@ Widget.__index = Widget
 
 function Widget:new(pos)
 	return setmetatable({
-		pos    = pos,
-		screen = nil,
+		pos_    = pos,
+		screen_ = nil,
 	}, self)
 end
 
 function Widget:del()
-	if self.screen then
-		self.screen:detach(self)
+	if self:screen() then
+		self:screen():detach(self)
 	end
 end
 
-function Widget:get_pos()
-	return self.pos
+function Widget:pos()
+	return self.pos_
 end
 
 function Widget:move_to(absolute_pos)
-	self.pos = absolute_pos
+	self.pos_ = absolute_pos
 end
 
 function Widget:move_by(relative_pos)
-	self.pos.x = self.pos.x + relative_pos.x
-	self.pos.y = self.pos.y + relative_pos.y
+	self.pos_.x = self.pos_.x + relative_pos.x
+	self.pos_.y = self.pos_.y + relative_pos.y
+end
+
+function Widget:screen()
+	return self.screen_
 end
 
 function Widget:attach(screen)
-	if self.screen ~= nil then
-		error("Widget:attach(screen) called for Widget with nonempty screen", 0)
+	if self:screen() ~= nil then
+		error("Widget:attach(screen) called for Widget with screen", 0)
 	end
-	self.screen = screen
+	self.screen_ = screen
 end
 
 function Widget:detach(screen)
-	if self.screen == nil then
-		error("Widget:detach(screen) called for Widget with empty screen", 0)
+	if self:screen() == nil then
+		error("Widget:detach(screen) called for Widget with no screen", 0)
 	end
-	if self.screen ~= screen then
+	if self:screen() ~= screen then
 		error("Widget:detach(screen): screen mismatch", 0)
 	end
-	self.screen = nil
+	self.screen_ = nil
 end
 
 function Widget:paint(pos, char)
-	self.screen.monitor.setCursorPos(pos.x, pos.y)
-	self.screen.monitor.write(char)
+	self:screen():monitor().setCursorPos(pos.x, pos.y)
+	self:screen():monitor().write(char)
 end
 
 function Widget:draw()

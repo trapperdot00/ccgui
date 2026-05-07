@@ -19,22 +19,20 @@ local function main()
 	print(center_x, center_y)
 	read()
 
-	local mark   = Mark:new(Point:new(1, 1))
-	screen:attach(mark)
+	local rect = Rectangle:new(Point:new(1, 1), screen:width() - 2, screen:height() - 2)
+	screen:attach(rect)
 
 	screen:draw()
 	read()
 
-	mark:move_to(Point:new(center_x, center_y))
-	screen:draw()
-	read()
-
-	mark:move_by(Point:new(-10, -10))
+	rect:move_by(Point:new(1, 1))
+	rect:set_width(rect:width() - 2)
+	rect:set_height(rect:height() - 2)
 	screen:draw()
 	read()
 
 	screen:del()
-	mark:del()
+	rect:del()
 end
 
 main()
