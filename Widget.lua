@@ -6,6 +6,10 @@ Widget.__index = Widget
 -- Widget:new(pos)
 -- Widget:del()
 --
+-- Widget:get_pos()
+-- Widget:move_to(absolute_pos)
+-- Widget:move_by(relative_pos)
+--
 -- Widget:attach(screen)
 -- Widget:detach(screen)
 --
@@ -25,6 +29,19 @@ function Widget:del()
 	if self.screen then
 		self.screen:detach(self)
 	end
+end
+
+function Widget:get_pos()
+	return self.pos
+end
+
+function Widget:move_to(absolute_pos)
+	self.pos = absolute_pos
+end
+
+function Widget:move_by(relative_pos)
+	self.pos.x = self.pos.x + relative_pos.x
+	self.pos.y = self.pos.y + relative_pos.y
 end
 
 function Widget:attach(screen)

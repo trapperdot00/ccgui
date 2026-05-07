@@ -14,12 +14,22 @@ local function main()
 	end
 
 	local screen = Screen:new(monitor)
-	local mark   = Mark:new(Point:new(10, 10))
-	local rect   = Rectangle:new(Point:new(20, 20), 20, 30)
-	
-	screen:attach(mark)
-	screen:attach(rect)
+	local center_x = math.floor(screen:width() / 2)
+	local center_y = math.floor(screen:height() / 2)
+	print(center_x, center_y)
+	read()
 
+	local mark   = Mark:new(Point:new(1, 1))
+	screen:attach(mark)
+
+	screen:draw()
+	read()
+
+	mark:move_to(Point:new(center_x, center_y))
+	screen:draw()
+	read()
+
+	mark:move_by(Point:new(-10, -10))
 	screen:draw()
 	read()
 
