@@ -8,7 +8,7 @@ Function.__index = Function
 -- Function:new(pos, from_x, to_x, step, scale)
 -- Function:draw()
 --
--- ... and other members inherited from Widget
+-- ... and members inherited from Widget
 --
 -- ======================
 
