@@ -1,11 +1,20 @@
 local Widget = require("Widget")
-local Mark = setmetatable({}, {__index = Widget})
+local Mark = setmetatable({}, { __index = Widget })
 Mark.__index = Mark
 
-function Mark:new(x, y)
+-- ==== Interface ==== --
+--
+-- Mark:new(pos)
+-- Mark:draw()
+--
+-- ... and members inherited from Widget
+--
+-- ======================
+
+function Mark:new(pos)
 	local data = Widget.new(self)
-	data.x = x
-	data.y = y
+	data.x = pos.x
+	data.y = pos.y
 	return data
 end
 

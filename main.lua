@@ -1,6 +1,6 @@
 local Screen = require("Screen")
-local Widget = require("Widget")
 local Mark   = require("Mark")
+local Point  = require("Point")
 
 local function main()
 --	local monitor = peripheral.find("monitor")
@@ -9,7 +9,7 @@ local function main()
 --		return
 --	end
 	local screen = Screen:new(term)
-	local mark   = Mark:new(10, 10)
+	local mark   = Mark:new(Point:new(10, 10))
 	
 	screen:attach(mark)
 
