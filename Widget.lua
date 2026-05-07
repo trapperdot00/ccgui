@@ -3,15 +3,16 @@ Widget.__index = Widget
 
 -- ==== Interface ==== --
 --
--- Widget:new()
+-- Widget:new(pos)
 -- Widget:del()
 --
 -- Widget:attach(screen)
 -- Widget:detach(screen)
 -- Widget:draw()
 
-function Widget:new()
+function Widget:new(pos)
 	return setmetatable({
+		pos    = pos,
 		screen = nil,
 	}, self)
 end
@@ -37,6 +38,11 @@ function Widget:detach(screen)
 		error("Widget:detach(screen): screen mismatch", 0)
 	end
 	self.screen = nil
+end
+
+function Widget:paint(pos, char)
+	self.screen.monitor.setCursorPos(pos.x, pos.y)
+	self.screen.monitor.write(char)
 end
 
 function Widget:draw()

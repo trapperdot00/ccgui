@@ -12,15 +12,11 @@ Mark.__index = Mark
 -- ======================
 
 function Mark:new(pos)
-	local data = Widget.new(self)
-	data.x = pos.x
-	data.y = pos.y
-	return data
+	return Widget.new(self, pos)
 end
 
 function Mark:draw()
-	self.screen.monitor.setCursorPos(self.x, self.y)
-	self.screen.monitor.write('x')
+	self:paint(self.pos, 'x')
 end
 
 return Mark
