@@ -1,4 +1,4 @@
-local Widget   = require("Widget")
+local Widget   = require("Widgets.Widget")
 local Point    = require("Point")
 local Function = setmetatable({}, { __index = Widget })
 Function.__index = Function

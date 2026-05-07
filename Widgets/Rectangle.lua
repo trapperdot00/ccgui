@@ -1,4 +1,4 @@
-local Widget = require("Widget")
+local Widget = require("Widgets.Widget")
 local Point  = require("Point")
 local Rectangle = setmetatable({}, { __index = Widget })
 Rectangle.__index = Rectangle
@@ -8,10 +8,7 @@ Rectangle.__index = Rectangle
 -- Rectangle:new(pos, width, height)
 --
 -- Rectangle:width()
--- Rectangle:set_width(width)
---
 -- Rectangle:height()
--- Rectangle:set_height(height)
 --
 -- Rectangle:draw()
 --
@@ -30,16 +27,8 @@ function Rectangle:width()
 	return self.width_
 end
 
-function Rectangle:set_width(width)
-	self.width_ = width
-end
-
 function Rectangle:height()
 	return self.height_
-end
-
-function Rectangle:set_height(height)
-	self.height_ = height
 end
 
 local function draw_top_edge(self)
