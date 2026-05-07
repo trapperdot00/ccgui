@@ -1,4 +1,6 @@
 local Screen = require("Screen")
+local Widget = require("Widget")
+local Mark   = require("Mark")
 
 local function main()
 --	local monitor = peripheral.find("monitor")
@@ -7,19 +9,15 @@ local function main()
 --		return
 --	end
 	local screen = Screen:new(term)
-	local center_x = math.floor(screen:width() / 2)
-	local center_y = math.floor(screen:height() / 2)
+	local mark   = Mark:new(10, 10)
+	
+	screen:attach(mark)
 
-	local func = function(x) return x * x end
-	local scale    = 0.05
-	local offset_x = center_x
-	local offset_y = 0
+	screen:draw()
+	read()
 
-	print(screen:width(), 'x', screen:height())
-	read()
-	screen:plot(func, scale, offset_x, offset_y)
-	read()
 	screen:del()
+	mark:del()
 end
 
 main()

@@ -9,21 +9,26 @@ Screen.__index = Screen
 -- Screen:width()
 -- Screen:height()
 --
+-- Screen:attach(widget)
+-- Screen:detach(widget)
+-- Screen:draw()
 -- Screen:clear()
--- Screen:draw(x, y, char)
--- Screen:plot(func, scale, offset_x, offset_y)
 --
 -- ======================
 
 function Screen:new(monitor)
 	return setmetatable({
 		monitor = monitor,
-	}, Screen)
+		widgets = {},
+	}, self)
 end
 
 function Screen:del()
-	self:clear()
+	for _, widget in ipairs(self.widgets) do
+		widget:detach(self)
+	end
 	self.monitor.setCursorPos(1, 1)
+	self.monitor.clear()
 end
 
 function Screen:width()
@@ -34,22 +39,26 @@ function Screen:height()
 	return ({self.monitor.getSize()})[2]
 end
 
-function Screen:clear()
-	self.monitor.clear()
+function Screen:attach(widget)
+	widget:attach(self)
+	table.insert(self.widgets, widget)
 end
 
-function Screen:draw(x, y, char)
-	self.monitor.setCursorPos(x, y)
-	self.monitor.blit(char, "0", "F")
-end
-
-function Screen:plot(func, scale, offset_x, offset_y)
-	local invert_y = function(y)
-		return self:height() - y + 1
+function Screen:detach(widget)
+	widget:detach(self)
+	for i = 1, #self.widgets do
+		if self.widgets[i] == widget then
+			print('a')
+			table.remove(self.widgets, i)
+			break
+		end
 	end
-	for x = 1, self:width() do
-		local y = invert_y(func(x - offset_x) * scale + offset_y)
-		self:draw(x, y, 'x')
+end
+
+function Screen:draw()
+	self.monitor.clear()
+	for _, widget in ipairs(self.widgets) do
+		widget:draw()
 	end
 end
 
