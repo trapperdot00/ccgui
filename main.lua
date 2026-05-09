@@ -1,5 +1,5 @@
-local Screen = require("Screen")
-local Point  = require("Point")
+local Screen = require("utils.Screen")
+local Point  = require("utils.Point")
 local Button = require("Widgets.Button")
 
 local function get_monitor()

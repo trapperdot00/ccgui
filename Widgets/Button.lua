@@ -1,5 +1,5 @@
 local Widget    = require("Widgets.Widget")
-local Point     = require("Point")
+local Point     = require("utils.Point")
 local Rectangle = require("Widgets.Rectangle")
 local Button    = setmetatable({}, { __index = Widget })
 Button.__index  = Button
