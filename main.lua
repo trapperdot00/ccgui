@@ -1,6 +1,7 @@
 local Screen = require("utils.Screen")
 local Point  = require("utils.Point")
 local Button = require("Widgets.Button")
+local Text   = require("Widgets.Text")
 
 local function get_monitor()
 	local monitor = peripheral.find("monitor")
@@ -38,11 +39,14 @@ local function main()
 	local center   = Point:new(center_x, center_y)
 
 	local should_exit = false
-	local buttons = {}
 
-	local exit_button_width    = 3
-	local exit_button_height   = 2
-	local exit_button_pos      = Point:new(screen:width() - exit_button_width + 1, 1)
+	local exit_text_str = "Exit"
+	local exit_text_pos = Point:new(screen:width() - exit_text_str:len() + 1, 1)
+	local exit_text = Text:new(exit_text_pos, exit_text_str)
+
+	local exit_button_width    = exit_text_str:len()
+	local exit_button_height   = 1
+	local exit_button_pos      = exit_text_pos
 	local exit_button_callback = function() should_exit = true end
 
 	local exit_button = Button:new(
@@ -51,38 +55,15 @@ local function main()
 		exit_button_callback
 	)
 
-	local create_button_width    = 5
-	local create_button_height   = 3
-	local create_button_pos      = center
-	local create_button_callback
-	create_button_callback = function()
-		local width  = math.random(1, math.floor(screen:width() / 2))
-		local height = math.random(1, math.floor(screen:height() / 3))
-		local x = math.random(1, screen:width()  - width  - 1)
-		local y = math.random(1, screen:height() - height - 1)
-		local p = Point:new(x, y)
-		local b = Button:new(p, width, height, create_button_callback)
-		screen:attach(b)
-		table.insert(buttons, b)
-	end
-
-	local create_button = Button:new(
-		create_button_pos,
-		create_button_width, create_button_height,
-		create_button_callback
-	)
-
 	screen:attach(exit_button)
-	screen:attach(create_button)
-	table.insert(buttons, exit_button)
-	table.insert(buttons, create_button)
+	screen:attach(exit_text)
 
 	while not should_exit do
 		screen:draw()
-		work(buttons)
+		work({ exit_button })
 	end
 
-	clean_up(buttons)
+	clean_up({ exit_button })
 	screen:del()
 end
 
