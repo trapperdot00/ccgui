@@ -39,9 +39,9 @@ end
 
 function Button:intersects(pos)
 	local ax = self:pos().x
-	local bx = ax + self:width()
+	local bx = ax + self:width() - 1
 	local ay = self:pos().y
-	local by = ay + self:height()
+	local by = ay + self:height() - 1
 	local x_intersects = ax <= pos.x and pos.x <= bx
 	local y_intersects = ay <= pos.y and pos.y <= by
 	return x_intersects and y_intersects
@@ -52,8 +52,8 @@ function Button:click()
 end
 
 function Button:draw()
-	for y = self:pos().y, self:pos().y + self:height() do
-		for x = self:pos().x, self:pos().x + self:width() do
+	for y = self:pos().y, self:pos().y + self:height() - 1 do
+		for x = self:pos().x, self:pos().x + self:width() - 1 do
 			local p = Point:new(x, y)
 			self:paint(p, 'b')
 		end
