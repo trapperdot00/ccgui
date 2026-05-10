@@ -34,17 +34,28 @@
 --
 -- ======================
 
-local Screen = {}
-Screen.__index = Screen
+local ccexpect  = require("cc.expect")
+local expect    = ccexpect.expect
+local field     = ccexpect.field
+local contracts = require("utils.contracts")
+local Screen    = {}
+Screen.__index  = Screen
 
-function Screen:new(monitor)
+function Screen:new(monitor, ...)
+	expect(1, monitor, "table")
+	field(monitor, "getSize", "function")
+	field(monitor, "clear", "function")
+	field(monitor, "write", "function")
+	field(monitor, "setCursorPos", "function")
+	contracts.no_trailing(...)
 	return setmetatable({
 		monitor_ = monitor,
 		widgets_ = {},
 	}, self)
 end
 
-function Screen:del()
+function Screen:del(...)
+	contracts.no_trailing(...)
 	for _, widget in ipairs(self.widgets_) do
 		widget:detach(self)
 	end
@@ -52,24 +63,29 @@ function Screen:del()
 	self:monitor().clear()
 end
 
-function Screen:monitor()
+function Screen:monitor(...)
+	contracts.no_trailing(...)
 	return self.monitor_
 end
 
-function Screen:width()
+function Screen:width(...)
+	contracts.no_trailing(...)
 	return ({self:monitor().getSize()})[1]
 end
 
-function Screen:height()
+function Screen:height(...)
+	contracts.no_trailing(...)
 	return ({self:monitor().getSize()})[2]
 end
 
-function Screen:attach(widget)
+function Screen:attach(widget, ...)
+	contracts.no_trailing(...)
 	widget:attach(self)
 	table.insert(self.widgets_, widget)
 end
 
-function Screen:detach(widget)
+function Screen:detach(widget, ...)
+	contracts.no_trailing(...)
 	widget:detach(self)
 	for i = 1, #self.widgets_ do
 		if self.widgets_[i] == widget then
@@ -79,7 +95,8 @@ function Screen:detach(widget)
 	end
 end
 
-function Screen:draw()
+function Screen:draw(...)
+	contracts.no_trailing(...)
 	self:monitor().clear()
 	for _, widget in ipairs(self.widgets_) do
 		widget:draw()
