@@ -1,5 +1,6 @@
--- 2D Coordinate
-
+--
+-- A 2D Coordinate.
+--
 -- ==== Interface ==== --
 --
 -- Point:new(x, y) : Constructs a new Point

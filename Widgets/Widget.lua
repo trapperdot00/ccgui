@@ -4,17 +4,17 @@
 --
 -- A Widget instance keeps track of its associated Screen, if any.
 --
--- A Screen can be associated by the 'attach' method and
--- disassociated by the 'detach' method, however the direct usage of these
+-- A Screen can be associated by 'Widget:attach(screen)' and
+-- disassociated by 'Widget:detach(screen)', however the direct usage of these
 -- methods should be avoided, as it only establishes a one-way connection
 -- from a Widget to a Screen; use Screen's attach and detach methods instead!
 --
 -- Widgets can be moved after construction but not resized.
 --
 -- Each Widget subclass should contain the logic for displaying
--- itself on the Screen, which should be implemented in the 'draw' method,
--- taking no parameters; and it shouldn't be called directly.
--- The Screen calls each Widget's 'draw' method when it is necessary.
+-- itself on the Screen, implemented in the subclass' overridden 'draw()' method
+-- taking no parameters.
+-- The Screen calls 'Widget:draw()' for each Widget when it is necessary.
 --
 -- ==== Interface ==== --
 --

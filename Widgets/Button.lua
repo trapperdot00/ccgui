@@ -8,11 +8,11 @@
 --
 --     1. Create the selected buttons
 --     2. Start a GUI draw-loop
---     3. At given intervals, check for click events with os.pullEvent
---     4. On a click event, create a Point instance from the click coordintes
---     5. Iterate over each Button, check whether the clicked area falls within the Button's area
---        with the Button's 'intersects' method
---     6. Call the Button's callable using the 'click' method
+--     3. At given intervals, check for click events with 'os.pullEvent()'
+--     4. On a click event, create a Point instance from the click coordinates
+--     5. Iterate over each Button, check whether the clicked area falls within
+--        the Button's area with 'Button:intersects(pos)'
+--     6. Execute the affected Button's callback function using 'Button:click()'
 --
 -- A Button corresponds to a rectangular area on the Screen.
 --

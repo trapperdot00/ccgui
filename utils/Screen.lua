@@ -1,15 +1,20 @@
 --
--- Screen encapsulates a physical monitor/terminal
--- and allows Widget subclasses to be placed on it.
+-- Screen encapsulates a physical monitor/terminal peripheral
+-- and allows Widget subclasses to be placed on it to be
+-- later drawn on the screen.
 --
--- Widgets can be associated by the 'attach',
--- disassociated by the 'detach' method.
---
--- The (de)associations are duplex: the Screen knows its Widgets,
+-- Widgets can be associated by 'Screen:attach(widget)' and
+-- disassociated by 'Screen:detach(widget)'.
+-- The associations are duplex: the Screen knows its Widgets,
 -- and each Widgets knows its Screen that it can draw on.
 --
 -- WARNING:
--- The (de)associations should be performed using Screen's methods.
+-- The (de)associations should be performed using Screen's methods
+-- to ensure the two-way connection is properly established!
+--
+-- When the desired Widgets have been attached, it is time to draw them
+-- using 'Screen:draw()' - a method that calls 'Widget:draw()' for each attached Widget.
+-- 'Screen:draw()' first clears the screen, then starts drawing each Widget.
 --
 -- ==== Interface ==== --
 --
@@ -26,7 +31,6 @@
 -- Screen:detach(widget) : Deassociates the given widget with the screen
 --
 -- Screen:draw()         : Draws each widget
--- Screen:clear()        : Clears the associated terminal/monitor's screen
 --
 -- ======================
 
