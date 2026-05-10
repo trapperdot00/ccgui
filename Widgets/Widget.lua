@@ -43,47 +43,74 @@
 --
 -- ======================
 
-local Widget = {}
-Widget.__index = Widget
+local ccexpect  = require("cc.expect")
+local expect    = ccexpect.expect
+local field     = ccexpect.field
+local contracts = require("utils.contracts")
+local Widget    = {}
+Widget.__index  = Widget
 
-function Widget:new(pos)
+function Widget:new(pos, ...)
+	expect(1, pos, "table")
+	field(pos, "x", "number")
+	field(pos, "y", "number")
+	contracts.no_trailing(...)
 	return setmetatable({
 		pos_    = pos,
 		screen_ = nil,
 	}, self)
 end
 
-function Widget:del()
+function Widget:del(...)
+	contracts.no_trailing(...)
 	if self:screen() then
 		self:screen():detach(self)
 	end
 end
 
-function Widget:pos()
+function Widget:pos(...)
+	contracts.no_trailing(...)
 	return self.pos_
 end
 
-function Widget:move_to(absolute_pos)
+function Widget:move_to(absolute_pos, ...)
+	expect(1, absolute_pos, "table")
+	field(absolute_pos, "x", "number")
+	field(absolute_pos, "y", "number")
+	contracts.no_trailing(...)
 	self.pos_ = absolute_pos
 end
 
-function Widget:move_by(relative_pos)
+function Widget:move_by(relative_pos, ...)
+	expect(1, relative_pos, "table")
+	field(relative_pos, "x", "number")
+	field(relative_pos, "y", "number")
+	contracts.no_trailing(...)
 	self.pos_.x = self.pos_.x + relative_pos.x
 	self.pos_.y = self.pos_.y + relative_pos.y
 end
 
-function Widget:screen()
+function Widget:screen(...)
+	contracts.no_trailing(...)
 	return self.screen_
 end
 
-function Widget:attach(screen)
+function Widget:attach(screen, ...)
+	expect(1, screen, "table")
+	field(screen, "attach", "function")
+	field(screen, "detach", "function")
+	field(screen, "monitor", "function")
+	contracts.no_trailing(...)
 	if self:screen() ~= nil then
 		error("Widget:attach(screen) called for Widget with screen", 0)
 	end
 	self.screen_ = screen
 end
 
-function Widget:detach(screen)
+function Widget:detach(screen, ...)
+	-- No validation check for screen, as
+	-- tables can only be equal if they reference the same table
+	contracts.no_trailing(...)
 	if self:screen() == nil then
 		error("Widget:detach(screen) called for Widget with no screen", 0)
 	end
@@ -93,12 +120,18 @@ function Widget:detach(screen)
 	self.screen_ = nil
 end
 
-function Widget:paint(pos, char)
+function Widget:paint(pos, char, ...)
+	expect(1, pos, "table")
+	field(pos, "x", "number")
+	field(pos, "y", "number")
+	expect(2, char, "string")
+	contracts.no_trailing(...)
 	self:screen():monitor().setCursorPos(pos.x, pos.y)
 	self:screen():monitor().write(char)
 end
 
-function Widget:draw()
+function Widget:draw(...)
+	contracts.no_trailing(...)
 	error("Widget:draw() must be implemented in derived classes.", 0)
 end
 
