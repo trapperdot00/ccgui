@@ -1,3 +1,13 @@
+-- 2D Coordinate
+
+-- ==== Interface ==== --
+--
+-- Point:new(x, y) : Constructs a new Point
+-- Point.x         : x-coordinate data member
+-- Point.y         : y-coordinate data member
+--
+-- =================== --
+
 local Point = {}
 Point.__index = Point
 

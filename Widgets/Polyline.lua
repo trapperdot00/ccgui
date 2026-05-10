@@ -1,21 +1,24 @@
-local Widget   = require("Widgets.Widget")
-local Line     = require("Widgets.Line")
-local Polyline = setmetatable({}, { __index = Widget })
-Polyline.__index = Polyline
-
+--
+-- A Polyline is a Widget that represents one or more segment-connected coordinates.
+--
+-- A Polyline containing a single Point cannot be represented.
+-- Newly added Points are connected to the previously added Point with a Line.
+--
 -- ==== Interface ==== --
 --
--- Polyline:new(p)
--- Polyline:add_point(p)
---
--- Polyline:attach(screen)
--- Polyline:detach(screen)
+-- Polyline:new(p)         : Constructs a Polyline with the given Point as its first coordinate
+-- Polyline:add_point(p)   : Adds a new Point
 --
 -- Polyline:draw()
 --
 -- ... and members inherited from Widget
 --
 -- ======================
+
+local Widget   = require("Widgets.Widget")
+local Line     = require("Widgets.Line")
+local Polyline = setmetatable({}, { __index = Widget })
+Polyline.__index = Polyline
 
 function Polyline:new(p)
 	local data = Widget.new(self, p)

@@ -1,20 +1,24 @@
-local Widget = require("Widgets.Widget")
-local Point  = require("utils.Point")
-local Rectangle = setmetatable({}, { __index = Widget })
-Rectangle.__index = Rectangle
-
+--
+-- A Rectangle is a kind of Widget that represents a rectangle
+-- defined by its top-left coordinate, and its width and height.
+--
 -- ==== Interface ==== --
 --
--- Rectangle:new(pos, width, height)
+-- Rectangle:new(pos, width, height) : Constructs a new Rectangle
 --
--- Rectangle:width()
--- Rectangle:height()
+-- Rectangle:width()                 : Returns the rectangle's width
+-- Rectangle:height()                : Returns the rectangle's height
 --
--- Rectangle:draw()
+-- Rectangle:draw()                  : Draws the rectangle on the associated Screen
 --
 -- ... and members inherited from Widget
 --
 -- ======================
+
+local Widget = require("Widgets.Widget")
+local Point  = require("utils.Point")
+local Rectangle = setmetatable({}, { __index = Widget })
+Rectangle.__index = Rectangle
 
 function Rectangle:new(pos, width, height)
 	local data = Widget.new(self, pos)

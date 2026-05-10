@@ -1,16 +1,25 @@
-local Widget   = require("Widgets.Widget")
-local Point    = require("utils.Point")
-local Function = setmetatable({}, { __index = Widget })
-Function.__index = Function
-
+--
+-- A Function is a Widget that represents a plotted single-argumented function.
+--
+-- The given function is plotted from the specified starting x-value,
+-- up until the ending x-value in increments of the given step.
+--
+-- The function's returned y-values are multiplied by the specified scaling,
+-- which are then drawn on the Screen.
+--
 -- ==== Interface ==== --
 --
--- Function:new(pos, from_x, to_x, step, scale)
--- Function:draw()
+-- Function:new(pos, func, from_x, to_x, step, scale) : Constructs a new Function
+-- Function:draw()                                    : Draws itself on the Screen
 --
 -- ... and members inherited from Widget
 --
 -- ======================
+
+local Widget   = require("Widgets.Widget")
+local Point    = require("utils.Point")
+local Function = setmetatable({}, { __index = Widget })
+Function.__index = Function
 
 function Function:new(pos, func, from_x, to_x, step, scale)
 	local data = Widget.new(self, pos)

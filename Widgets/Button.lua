@@ -1,26 +1,42 @@
+--
+-- A Button is a Widget that represents a clickable button
+-- on the screen, with an action to be performed upon being clicked.
+--
+-- However, a Button instance alone cannot determine whether it has been
+-- clicked, it is the responsibility of the user to check for click events,
+-- and then call the corresponding button's callback function:
+--
+--     1. Create the selected buttons
+--     2. Start a GUI draw-loop
+--     3. At given intervals, check for click events with os.pullEvent
+--     4. On a click event, create a Point instance from the click coordintes
+--     5. Iterate over each Button, check whether the clicked area falls within the Button's area
+--        with the Button's 'intersects' method
+--     6. Call the Button's callable using the 'click' method
+--
+-- A Button corresponds to a rectangular area on the Screen.
+--
+-- ==== Interface ==== --
+--
+-- Button:new(pos, width, height, callback) : Constructs the Button
+--
+-- Button:width()                           : Returns the Button's width
+-- Button:height()                          : Returns the Button's height
+--
+-- Button:intersects(pos)                   : Checks whether the given Point is inside the Button's area
+-- Button:click()                           : Executes the held callable
+-- Button:draw()                            : Draws itself on the Screen
+--
+-- ... and members inherited from Widget
+--
+-- ======================
+
 local Widget    = require("Widgets.Widget")
 local Point     = require("utils.Point")
 local Rectangle = require("Widgets.Rectangle")
 local Button    = setmetatable({}, { __index = Widget })
 Button.__index  = Button
 
--- ==== Interface ==== --
---
--- Button:new(pos, width, height, callback)
---
--- Button:width()
--- Button:height()
---
--- Button:intersects(pos)
--- Button:click()
--- Button:draw()
---
--- ... and members inherited from Widget
---
--- ======================
-
--- Callback: function that takes no parameters,
---           called on button click
 function Button:new(pos, width, height, callback)
 	local data     = Widget.new(self, pos)
 	data.width_    = width

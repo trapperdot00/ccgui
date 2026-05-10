@@ -1,23 +1,37 @@
-local Screen = {}
-Screen.__index = Screen
-
+--
+-- Screen encapsulates a physical monitor/terminal
+-- and allows Widget subclasses to be placed on it.
+--
+-- Widgets can be associated by the 'attach',
+-- disassociated by the 'detach' method.
+--
+-- The (de)associations are duplex: the Screen knows its Widgets,
+-- and each Widgets knows its Screen that it can draw on.
+--
+-- WARNING:
+-- The (de)associations should be performed using Screen's methods.
+--
 -- ==== Interface ==== --
 --
--- Screen:new(monitor)
--- Screen:del()
+-- Screen:new(monitor)   : Constructs a new Screen from a wrapped peripheral
+-- 						   (e.g. from calling peripheral.find('monitor')
+-- Screen:del()          : Destructs the Screen
 --
--- Screen:monitor()
+-- Screen:monitor()      : Returns the associated terminal/monitor peripheral
 --
--- Screen:width()
--- Screen:height()
+-- Screen:width()        : Returns the associated terminal/monitor's physical width
+-- Screen:height()       : Returns the associated terminal/monitor's physical height
 --
--- Screen:attach(widget)
--- Screen:detach(widget)
+-- Screen:attach(widget) : Associates the given widget with the screen
+-- Screen:detach(widget) : Deassociates the given widget with the screen
 --
--- Screen:draw()
--- Screen:clear()
+-- Screen:draw()         : Draws each widget
+-- Screen:clear()        : Clears the associated terminal/monitor's screen
 --
 -- ======================
+
+local Screen = {}
+Screen.__index = Screen
 
 function Screen:new(monitor)
 	return setmetatable({
