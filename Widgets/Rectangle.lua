@@ -15,23 +15,35 @@
 --
 -- ======================
 
-local Widget = require("Widgets.Widget")
-local Point  = require("utils.Point")
+local ccexpect  = require("cc.expect")
+local expect    = ccexpect.expect
+local field     = ccexpect.field
+local range     = ccexpect.range
+local contracts = require("utils.contracts")
+local Widget    = require("Widgets.Widget")
+local Point     = require("utils.Point")
 local Rectangle = setmetatable({}, { __index = Widget })
 Rectangle.__index = Rectangle
 
-function Rectangle:new(pos, width, height)
+function Rectangle:new(pos, width, height, ...)
 	local data = Widget.new(self, pos)
+	expect(2, width, "number")
+	range(width, 0)
+	expect(3, height, "number")
+	range(height, 0)
+	contracts.no_trailing(...)
 	data.width_  = width
 	data.height_ = height
 	return data
 end
 
-function Rectangle:width()
+function Rectangle:width(...)
+	contracts.no_trailing(...)
 	return self.width_
 end
 
-function Rectangle:height()
+function Rectangle:height(...)
+	contracts.no_trailing(...)
 	return self.height_
 end
 
@@ -115,7 +127,8 @@ local function draw_corners(self)
 	draw_bottomleft_corner(self)
 end
 
-function Rectangle:draw()
+function Rectangle:draw(...)
+	contracts.no_trailing(...)
 	draw_edges(self);
 	draw_corners(self)
 end
