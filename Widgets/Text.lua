@@ -1,7 +1,8 @@
 --
--- Text is a Widget that represents characters on the Screen.
+-- Text is a Widget that represents characters
+-- on the Screen inside a rectangular area.
 --
--- The text does not wrap over the lines.
+-- The text is line-wrapped.
 --
 -- ==== Interface ==== --
 --
