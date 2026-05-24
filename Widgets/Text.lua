@@ -64,10 +64,12 @@ function Text:draw(...)
 			goto linebreak
 		else
 			x = x + 1
+			goto next
 		end
 		::linebreak::
 		y = y + 1
 		x = self:pos().x
+		::next::
 	end
 end
 
