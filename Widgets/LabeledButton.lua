@@ -36,7 +36,8 @@ function LabeledButton:new(pos, width, height, callback, label)
 	end
 	local data  = Button.new(self, pos, width, height, callback)
 	data.text_  = Text:new(
-		pos, string.format("[%"..tostring(width - 2).."s]", label)
+		pos, width, height,
+		string.format("[%"..tostring(width - 2).."s]", label)
 	)
 	return data
 end
