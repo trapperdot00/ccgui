@@ -14,24 +14,36 @@
 --
 -- =================== --
 
-local Widget = require("Widgets.Widget")
-local Point  = require("utils.Point")
-local Text   = setmetatable({}, { __index = Widget })
-Text.__index = Text
+local ccexpect  = require("cc.expect")
+local expect    = ccexpect.expect
+local range     = ccexpect.range
+local contracts = require("utils.contracts")
+local Widget    = require("Widgets.Widget")
+local Point     = require("utils.Point")
+local Text      = setmetatable({}, { __index = Widget })
+Text.__index    = Text
 
-function Text:new(pos, width, height, str)
+function Text:new(pos, width, height, str, ...)
 	local data  = Widget.new(self, pos)
+	expect(2, width, "number")
+	range(width, 0)
+	expect(3, height, "number")
+	range(height, 0)
+	expect(4, str, "string")
+	contracts.no_trailing(...)
 	data.text_  = str
 	data.width  = width
 	data.height = height
 	return data
 end
 
-function Text:get_text()
+function Text:get_text(...)
+	contracts.no_trailing(...)
 	return self.text_
 end
 
-function Text:draw()
+function Text:draw(...)
+	contracts.no_trailing(...)
 	local ax = self:pos().x
 	local bx = self:pos().x + self.width - 1
 	local ay = self:pos().y
