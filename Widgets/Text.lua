@@ -56,13 +56,18 @@ function Text:draw(...)
 		end
 		local c = self:get_text():sub(i, i)
 		local p = Point:new(x, y)
+		if c == '\n' then
+			goto linebreak
+		end
 		self:paint(p, c)
 		if i % (bx - ax + 1) == 0 then
-			y = y + 1
-			x = self:pos().x
+			goto linebreak
 		else
 			x = x + 1
 		end
+		::linebreak::
+		y = y + 1
+		x = self:pos().x
 	end
 end
 
