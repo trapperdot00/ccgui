@@ -3,10 +3,15 @@
 --
 -- Input from stdin or from file (arg[1])
 --
+-- Example usages of
+--  - Screen
+--  - Point
+--  - Rectangle (Widget)
+--  - Text (Widget)
+--
 
 local Screen = require("utils.Screen")
 local Point  = require("utils.Point")
-
 local Rectangle = require("Widgets.Rectangle")
 local Text      = require("Widgets.Text")
 
