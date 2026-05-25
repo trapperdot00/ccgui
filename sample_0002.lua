@@ -39,7 +39,7 @@ local function print_usage()
 end
 
 local function main()
-	if #arg == 1 and arg[1] == "--help" or #arg > 1 then
+	if #arg == 1 and (arg[1] == "--help" or arg[1] == "--usage") or #arg > 1 then
 		print_usage()
 		return
 	end
@@ -50,8 +50,8 @@ local function main()
 	end
 	local screen = Screen:new(monitor)
 
-	local rect_width  = math.floor(screen:width()  / 3)
-	local rect_height = math.floor(screen:height() / 2)
+	local rect_width  = math.floor(screen:width() / 2 * 0.8)
+	local rect_height = math.floor(screen:height() * 0.8)
 
 	local left_rect_x = (screen:width() / 2 - rect_width) / 2 + 1
 	local right_rect_x = (3 * screen:width() / 2 - rect_width) / 2 + 1
@@ -75,18 +75,31 @@ local function main()
 		print("Reading from stdin... Input 'EOF' to end.")
 		str = readlines()
 	end
+
+	local left_text_title = Text:new(
+		Point:new(left_rect_x, rect_y - 1),
+		rect_width, 1,
+		"Line-truncating", Text.trunc
+	)
 	local left_text = Text:new(
 		Point:new(left_rect_x + 1, rect_y + 1),
 		rect_width - 2, rect_height - 2,
 		str, Text.trunc
 	)
+	screen:attach(left_text_title)
 	screen:attach(left_text)
 
+	local right_text_title = Text:new(
+		Point:new(right_rect_x, rect_y - 1),
+		rect_width, 1,
+		"Line-wrapping", Text.trunc
+	)
 	local right_text = Text:new(
 		Point:new(right_rect_x + 1, rect_y + 1),
 		rect_width - 2, rect_height - 2,
 		str, Text.wrap
 	)
+	screen:attach(right_text_title)
 	screen:attach(right_text)
 
 	screen:draw()
