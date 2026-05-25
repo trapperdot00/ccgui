@@ -1,11 +1,20 @@
+--
+-- Clickable 'Exit' button at the top-right
+-- border of the screen.
+--
+-- Example usages of
+--  - Point
+--  - Screen
+--  - LabeledButton (Widget)
+
 local Point         = require("utils.Point")
 local Screen        = require("utils.Screen")
 local LabeledButton = require("Widgets.LabeledButton")
 
--- Finds the first monitor or falls back to the terminal
 local function get_monitor()
 	local monitor = peripheral.find("monitor")
 	if monitor == nil then
+		-- Fallback to terminal
 		return term
 	end
 	return monitor
@@ -14,11 +23,13 @@ end
 -- Execute click callback on pressed button
 local function work(buttons)
 	local event = { os.pullEvent() }
-	if event[1] == "monitor_touch" then
+	if event[1] == "monitor_touch"
+	or event[1] == "mouse_click" then
 		local x = tonumber(event[3])
 		local y = tonumber(event[4])
 		local p = Point:new(x, y)
 		for _, button in ipairs(buttons) do
+			-- Find button that was clicked
 			if button:intersects(p) then
 				button:click()
 				break
@@ -37,14 +48,21 @@ local function main()
 	local screen   = Screen:new(get_monitor())
 	local should_exit = false
 
-	local label = "Exit"
-	local button = LabeledButton:new(
-		Point:new(screen:width() - label:len() - 2, 1),
-		label:len() + 2,
-		1,
-		function() should_exit = true end,
-		label
+	local str = "Exit"
+	local pos = Point:new(
+		screen:width() - str:len() - 1, 1
 	)
+	local width = str:len() + 2
+	local height = 1
+	local callback = function()
+		should_exit = true
+	end
+
+	local button = LabeledButton:new(
+		pos, width, height,
+		callback, str
+	)
+
 	screen:attach(button)
 
 	while not should_exit do
