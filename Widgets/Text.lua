@@ -6,7 +6,7 @@
 --
 -- ==== Interface ==== --
 --
--- Text:new(pos, width, height, str, mode) : Constructs a Text instance
+-- Text:new(pos, width, height, str, mode = Text.trunc)
 --
 -- Text:get_text()     : Returns the held string
 -- Text:draw()         : Draws itself on the Screen
@@ -21,6 +21,7 @@ local range     = ccexpect.range
 local contracts = require("utils.contracts")
 local Widget    = require("Widgets.Widget")
 local Point     = require("utils.Point")
+
 local Text      = setmetatable({
 	wrap  = 1,
 	trunc = 2
@@ -36,7 +37,8 @@ function Text:new(pos, width, height, str, mode, ...)
 	expect(3, height, "number")
 	range(height, 0)
 	expect(4, str, "string")
-	expect(5, mode, "number")
+	expect(5, mode, "number", "nil")
+	if mode == nil then mode = Text.trunc end
 	range(mode, 1, 2)
 	contracts.no_trailing(...)
 

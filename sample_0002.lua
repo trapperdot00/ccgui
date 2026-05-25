@@ -117,30 +117,30 @@ local function main()
 	-- String inside of the Text widgets
 	local str, source = read_str()
 
-	-- Titles above rectangles
+	-- Titles above rectangles as Text
+	-- (both truncating lines by default)
 	local left_text_title = Text:new(
 		Point:new(left_rect_x, rect_y - 1),
 		rect_width, 1,
-		"Line-truncating (" .. source .. ")",
-		Text.trunc -- doesn't matter really
+		"Line-truncating (" .. source .. ")"
 	)
 	local right_text_title = Text:new(
 		Point:new(right_rect_x, rect_y - 1),
 		rect_width, 1,
-		"Line-wrapping (" .. source .. ")",
-		Text.trunc -- doesn't matter really
+		"Line-wrapping (" .. source .. ")"
 	)
 
 	-- Text Widgets inside Rectangles
+	-- (first truncates, second wraps lines)
 	local left_text = Text:new(
 		Point:new(left_rect_x + 1, rect_y + 1),
-		text_width, text_height,
-		str, Text.trunc
+		text_width, text_height, str,
+		Text.trunc
 	)
 	local right_text = Text:new(
 		Point:new(right_rect_x + 1, rect_y + 1),
-		text_width, text_height,
-		str, Text.wrap
+		text_width, text_height, str,
+		Text.wrap
 	)
 
 	-- Associate Widgets with the Screen
