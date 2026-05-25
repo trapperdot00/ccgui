@@ -1,3 +1,8 @@
+--
+-- Line-wrapping and line-truncating textboxes.
+-- Input from stdin or from file
+--
+
 local Screen = require("utils.Screen")
 local Point  = require("utils.Point")
 
@@ -18,12 +23,24 @@ local function str_multiply(s, n)
 	return result
 end
 
+local function readlines()
+	local result = {}
+	while true do
+		local str = read() or '\n'
+		if str == "EOF" then break end
+		table.insert(result, str)
+	end
+	return table.concat(result, '\n')
+end
+
+local function print_usage()
+	local usage = string.format("%s [filename]", arg[0])
+	print("usage:", usage)
+end
+
 local function main()
-	if #arg ~= 3 then
-		local usage = string.format(
-			"%s <width> <height> <str>", arg[0]
-		)
-		print("usage:", usage)
+	if #arg == 1 and arg[1] == "--help" or #arg > 1 then
+		print_usage()
 		return
 	end
 
@@ -31,45 +48,50 @@ local function main()
 	if not monitor then
 		monitor = term
 	end
-
 	local screen = Screen:new(monitor)
 
-	local outer_width  = clamp(
-		tonumber(arg[1]), 0, screen:width()
-	)
-	local outer_height = clamp(
-		tonumber(arg[2]), 0, screen:height()
-	)
+	local rect_width  = math.floor(screen:width()  / 3)
+	local rect_height = math.floor(screen:height() / 2)
 
-	local outer_topleft = Point:new(
-		1 + (screen:width() - outer_width) / 2,
-		1 + (screen:height() - outer_height) / 2
-	)
+	local left_rect_x = (screen:width() / 2 - rect_width) / 2 + 1
+	local right_rect_x = (3 * screen:width() / 2 - rect_width) / 2 + 1
+	local rect_y = (screen:height() - rect_height) / 2
 
-	local rect = Rectangle:new(
-		outer_topleft, outer_width, outer_height
+	local left_rect = Rectangle:new(
+		Point:new(left_rect_x, rect_y),
+		rect_width, rect_height
 	)
-	screen:attach(rect)
+	screen:attach(left_rect)
+	local right_rect = Rectangle:new(
+		Point:new(right_rect_x, rect_y),
+		rect_width, rect_height
+	)
+	screen:attach(right_rect)
 
-	local inner_topleft = Point:new(
-		outer_topleft.x + 1, outer_topleft.y + 1
+	local str
+	if arg[1] ~= nil then
+		str = io.open(fs.combine(shell.dir(), arg[1])):read('a')
+	else
+		print("Reading from stdin... Input 'EOF' to end.")
+		str = readlines()
+	end
+	local left_text = Text:new(
+		Point:new(left_rect_x + 1, rect_y + 1),
+		rect_width - 2, rect_height - 2,
+		str, Text.trunc
 	)
-	local inner_width  = outer_width - 2
-	local inner_height = outer_height - 2
-	local inner_area = inner_width * inner_height
+	screen:attach(left_text)
 
-	local str = arg[3]
-	local filled_str = str_multiply(
-		str, math.ceil(inner_area / str:len())
+	local right_text = Text:new(
+		Point:new(right_rect_x + 1, rect_y + 1),
+		rect_width - 2, rect_height - 2,
+		str, Text.wrap
 	)
-	local text = Text:new(
-		inner_topleft,
-		inner_width, inner_height, filled_str
-	)
-	screen:attach(text)
+	screen:attach(right_text)
 
 	screen:draw()
 	read()
+	screen:del()
 end
 
 main()
