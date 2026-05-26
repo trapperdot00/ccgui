@@ -13,7 +13,7 @@
 local contracts = {}
 
 function contracts.no_trailing(...)
-	local excess_count = #{...}
+	local excess_count = table.pack(...).n
 	if excess_count ~= 0 then
 		local ok, info = pcall(debug.getinfo, 3, "nS")
 		local func_name
