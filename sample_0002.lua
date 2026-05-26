@@ -63,6 +63,25 @@ local function print_usage()
 	print("usage:", usage)
 end
 
+local function handle_key_event(ctx)
+	local event = { os.pullEvent() }
+	if event[1] == "char" then
+		handle_key_event(ctx)
+	elseif event[1] == "key_up"
+	or event[1] == "mouse_up" then
+		ctx.should_exit = true
+	end
+end
+
+local function handle_events(ctx)
+	local event = { os.pullEvent() }
+	if event[1] == "key" then
+		handle_key_event(ctx)
+	elseif event[1] == "mouse_up" then
+		ctx.should_exit = true
+	end
+end
+
 local function main()
 	if should_print_usage() then
 		print_usage()
@@ -152,9 +171,12 @@ local function main()
 	screen:attach(right_rect)
 	screen:attach(right_text)
 
-	-- Display Widgets and pause execution
+	-- Display Widgets wait for exit event
 	screen:draw()
-	read()
+	local ctx = { should_exit = false }
+	while not ctx.should_exit do
+		handle_events(ctx)
+	end
 	screen:del() -- clean up screen
 end
 
