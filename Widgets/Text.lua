@@ -8,6 +8,8 @@
 --
 -- Text:new(pos, width, height, str, mode = Text.trunc)
 --
+-- Text:width()        : Get width
+-- Text:height()       : Get height
 -- Text:get_text()     : Returns the held string
 -- Text:draw()         : Draws itself on the Screen
 --
@@ -42,11 +44,19 @@ function Text:new(pos, width, height, str, mode, ...)
 	range(mode, 1, 2)
 	contracts.no_trailing(...)
 
-	data.text_  = str
-	data.width  = width
-	data.height = height
-	data.mode   = mode
+	data.text_   = str
+	data.width_  = width
+	data.height_ = height
+	data.mode    = mode
 	return data
+end
+
+function Text:width()
+	return self.width_
+end
+
+function Text:height()
+	return self.height_
 end
 
 function Text:get_text(...)
@@ -82,7 +92,7 @@ local function splitlines(text)
 end
 
 local function truncate(text, line)
-	return line:sub(1, text.width)
+	return line:sub(1, text.width_)
 end
 
 local function truncate_lines(text, lines)
@@ -97,8 +107,8 @@ local function wrap(text, line)
 	local result = {}
 	local i = 1
 	while i <= line:len() do
-		table.insert(result, line:sub(i, i + text.width - 1))
-		i = i + text.width
+		table.insert(result, line:sub(i, i + text.width_ - 1))
+		i = i + text.width_
 	end
 	if #result == 0 then
 		table.insert(result, "")
@@ -118,7 +128,7 @@ end
 
 local function map_lines(text, lines)
 	local result = {}
-	for i = 1, math.min(text.height, #lines) do
+	for i = 1, math.min(text.height_, #lines) do
 		local p = Point:new(
 			text:pos().x,
 			text:pos().y + i - 1
