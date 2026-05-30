@@ -121,7 +121,7 @@ local function main()
 	-- Y is the same for both:
 	-- Y of centered rectangle with given height
 	local rect_y = 
-		(screen:height() - rect_height) / 2
+		1 + (screen:height() - rect_height) / 2
 
 	-- Rectangle construction
 	local left_rect = Rectangle:new(

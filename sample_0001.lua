@@ -45,7 +45,7 @@ local function clean_up(buttons)
 end
 
 local function main()
-	local screen   = Screen:new(get_monitor())
+	local screen = Screen:new(get_monitor())
 	local should_exit = false
 
 	local str = "Exit"
