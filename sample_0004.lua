@@ -1,11 +1,4 @@
-local Screen = require("utils.Screen")
-local Point  = require("utils.Point")
-
-local Mark      = require("Widgets.Mark")
-local Rectangle = require("Widgets.Rectangle")
-local Function  = require("Widgets.Function")
-local Line      = require("Widgets.Line")
-local Polyline  = require("Widgets.Polyline")
+local ccgui = require("ccgui")
 
 local function get_monitor()
 	local monitor = peripheral.find("monitor")
@@ -15,12 +8,12 @@ local function get_monitor()
 	return monitor
 end
 
-local bouncer = setmetatable({}, { __index = Rectangle })
+local bouncer = setmetatable({}, { __index = ccgui.Rectangle })
 bouncer.__index = bouncer
 
 function bouncer:new
 (pos, width, height, screen_width, screen_height, x_speed, y_speed, x_scale)
-	local data = Rectangle.new(self, pos, width, height)
+	local data = ccgui.Rectangle.new(self, pos, width, height)
 	data.screen_width  = screen_width
 	data.screen_height = screen_height
 	data.floatx = pos.x
@@ -46,12 +39,12 @@ function bouncer:next_pos()
 	end
 	self.floatx = self.floatx + self.x_scale * self.x_speed
 	self.floaty = self.floaty + self.y_speed
-	self:move_to(Point:new(self.floatx, self.floaty))
+	self:move_to(ccgui.Point:new(self.floatx, self.floaty))
 end
 
 local function main()
 	local monitor = get_monitor()
-	local screen = Screen:new(monitor)
+	local screen = ccgui.Screen:new(monitor)
 
 	local x_scale = 9/6
 	local bouncers = {}
@@ -61,7 +54,7 @@ local function main()
 		local w = math.random(3, 10)
 		local h = math.random(3, 10)
 		local s = math.random(500, 2000) / 1000
-		local b = bouncer:new(Point:new(x, y), x_scale * w, h, screen:width(), screen:height(), s, s, x_scale)
+		local b = bouncer:new(ccgui.Point:new(x, y), x_scale * w, h, screen:width(), screen:height(), s, s, x_scale)
 		screen:attach(b)
 		table.insert(bouncers, b)
 	end

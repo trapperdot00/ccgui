@@ -7,9 +7,7 @@
 --  - Screen
 --  - LabeledButton (Widget)
 
-local Point         = require("utils.Point")
-local Screen        = require("utils.Screen")
-local LabeledButton = require("Widgets.LabeledButton")
+local ccgui = require("ccgui")
 
 local function get_monitor()
 	local monitor = peripheral.find("monitor")
@@ -27,7 +25,7 @@ local function work(buttons)
 	or event[1] == "mouse_click" then
 		local x = tonumber(event[3])
 		local y = tonumber(event[4])
-		local p = Point:new(x, y)
+		local p = ccgui.Point:new(x, y)
 		for _, button in ipairs(buttons) do
 			-- Find button that was clicked
 			if button:intersects(p) then
@@ -45,11 +43,11 @@ local function clean_up(buttons)
 end
 
 local function main()
-	local screen = Screen:new(get_monitor())
+	local screen = ccgui.Screen:new(get_monitor())
 	local should_exit = false
 
 	local str = "Exit"
-	local pos = Point:new(
+	local pos = ccgui.Point:new(
 		screen:width() - str:len() - 1, 1
 	)
 	local width = str:len() + 2
@@ -58,7 +56,7 @@ local function main()
 		should_exit = true
 	end
 
-	local button = LabeledButton:new(
+	local button = ccgui.LabeledButton:new(
 		pos, width, height,
 		callback, str
 	)

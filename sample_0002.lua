@@ -10,10 +10,7 @@
 --  - Text (Widget)
 --
 
-local Screen = require("utils.Screen")
-local Point  = require("utils.Point")
-local Rectangle = require("Widgets.Rectangle")
-local Text      = require("Widgets.Text")
+local ccgui = require("ccgui")
 
 local function clamp(x, min, max)
 	if x < min then return min end
@@ -93,7 +90,7 @@ local function main()
 		-- Fallback to primary terminal
 		monitor = term
 	end
-	local screen = Screen:new(monitor)
+	local screen = ccgui.Screen:new(monitor)
 
 	local half_screen_width = screen:width() / 2
 
@@ -124,12 +121,12 @@ local function main()
 		1 + (screen:height() - rect_height) / 2
 
 	-- Rectangle construction
-	local left_rect = Rectangle:new(
-		Point:new(left_rect_x, rect_y),
+	local left_rect = ccgui.Rectangle:new(
+		ccgui.Point:new(left_rect_x, rect_y),
 		rect_width, rect_height
 	)
-	local right_rect = Rectangle:new(
-		Point:new(right_rect_x, rect_y),
+	local right_rect = ccgui.Rectangle:new(
+		ccgui.Point:new(right_rect_x, rect_y),
 		rect_width, rect_height
 	)
 
@@ -138,28 +135,28 @@ local function main()
 
 	-- Titles above rectangles as Text
 	-- (both truncating lines by default)
-	local left_text_title = Text:new(
-		Point:new(left_rect_x, rect_y - 1),
+	local left_text_title = ccgui.Text:new(
+		ccgui.Point:new(left_rect_x, rect_y - 1),
 		rect_width, 1,
 		"Line-truncating (" .. source .. ")"
 	)
-	local right_text_title = Text:new(
-		Point:new(right_rect_x, rect_y - 1),
+	local right_text_title = ccgui.Text:new(
+		ccgui.Point:new(right_rect_x, rect_y - 1),
 		rect_width, 1,
 		"Line-wrapping (" .. source .. ")"
 	)
 
 	-- Text Widgets inside Rectangles
 	-- (first truncates, second wraps lines)
-	local left_text = Text:new(
-		Point:new(left_rect_x + 1, rect_y + 1),
+	local left_text = ccgui.Text:new(
+		ccgui.Point:new(left_rect_x + 1, rect_y + 1),
 		text_width, text_height, str,
-		Text.trunc
+		ccgui.Text.trunc
 	)
-	local right_text = Text:new(
-		Point:new(right_rect_x + 1, rect_y + 1),
+	local right_text = ccgui.Text:new(
+		ccgui.Point:new(right_rect_x + 1, rect_y + 1),
 		text_width, text_height, str,
-		Text.wrap
+		ccgui.Text.wrap
 	)
 
 	-- Associate Widgets with the Screen
