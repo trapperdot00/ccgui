@@ -1,0 +1,25 @@
+local ccgui = require("ccgui")
+
+local TICKS_PER_SECOND = 20
+local SECONDS_PER_TICK = 1 / TICKS_PER_SECOND
+
+local function main()
+	local screen = ccgui.Screen:new(term)
+	local center = ccgui.Point:new(screen:width() / 2, screen:height() / 2)
+	local poly   = ccgui.Polyline:new(center)
+
+	local random_point = function()
+		local x = math.random(1, screen:width())
+		local y = math.random(1, screen:height())
+		return ccgui.Point:new(x, y)
+	end
+
+	screen:attach(poly)
+	while true do
+		screen:draw()
+		poly:add_point(random_point())
+		os.sleep(SECONDS_PER_TICK)
+	end
+end
+
+main()
