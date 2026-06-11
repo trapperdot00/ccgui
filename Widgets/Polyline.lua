@@ -33,16 +33,19 @@ function Polyline:add_point(p)
 	else
 		line = Line:new(self.lines_[#self.lines_]:pos2(), p)
 	end
+	line.screen_ = self:screen()
 	table.insert(self.lines_, line)
 end
 
 function Polyline:attach(screen)
+	Widget.attach(self, screen)
 	for _, line in ipairs(self.lines_) do
 		line:attach(screen)
 	end
 end
 
 function Polyline:detach(screen)
+	Widget.detach(self, screen)
 	for _, line in ipairs(self.lines_) do
 		line:detach(screen)
 	end
