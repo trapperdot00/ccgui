@@ -1,3 +1,12 @@
+--
+-- Polyline that expands to a new point
+-- on each tick.
+--
+-- Example usages of
+--  - Screen
+--  - Point
+--  - Polyline
+
 local ccgui = require("ccgui")
 
 local TICKS_PER_SECOND = 20
