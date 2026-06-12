@@ -100,10 +100,7 @@ function Widget:detach(screen)
 end
 
 function Widget:paint(pos, char)
-	local gui = self:screen():monitor()
-	gui.setCursorPos(pos.x, pos.y)
-	gui.setTextColor(self.color_)
-	gui.write(char)
+	self:screen():paint(pos, char, self.color_, colors.black)
 end
 
 function Widget:draw()

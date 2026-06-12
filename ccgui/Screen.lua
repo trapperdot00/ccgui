@@ -34,13 +34,16 @@
 --
 -- ======================
 
-local Screen    = {}
-Screen.__index  = Screen
+local FrameBuffer = require("ccgui.FrameBuffer")
+
+local Screen   = {}
+Screen.__index = Screen
 
 function Screen:new(monitor)
 	return setmetatable({
-		monitor_ = monitor,
-		widgets_ = {},
+		monitor_     = monitor,
+		widgets_     = {},
+		framebuffer_ = FrameBuffer:new(monitor.getSize()),
 	}, self)
 end
 
@@ -79,11 +82,16 @@ function Screen:detach(widget)
 	end
 end
 
+function Screen:paint(pos, char, fgcolor, bgcolor)
+	self.framebuffer_:paint(pos, char, fgcolor, bgcolor)
+end
+
 function Screen:draw()
-	self:monitor().clear()
+	self.framebuffer_:clear()
 	for _, widget in ipairs(self.widgets_) do
 		widget:draw()
 	end
+	self.framebuffer_:draw(self:monitor())
 end
 
 return Screen

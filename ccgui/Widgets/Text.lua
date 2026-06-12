@@ -143,7 +143,11 @@ end
 
 function Text:draw()
 	for _, line in ipairs(get_lines(self)) do
-		self:paint(line.pos, line.str)
+		local p = line.pos
+		for i = 1, line.str:len() do
+			self:paint(p, line.str:sub(i, i))
+			p = p + Point:new(1, 0)
+		end
 	end
 end
 
