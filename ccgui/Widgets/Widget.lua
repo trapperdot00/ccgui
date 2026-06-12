@@ -29,7 +29,8 @@
 -- Widget:move_by(relative_pos) : Moves the Widget by an offset
 --                                defined by an instance of the type Point
 --
--- Widget:set_color(color)      : Set the Widget's color
+-- Widget:set_fgcolor(color)    : Set the Widget's foreground color
+-- Widget:set_bgcolor(color)    : Set the Widget's background color
 --
 -- Widget:screen()              : Returns the associated Screen, or nil if none
 --
@@ -38,7 +39,8 @@
 -- Widget:detach(screen)        : Destroys the one-way connection to a screen
 --                                WARNING: Screen:detach(widget) should be used
 --
--- Widget:paint(pos, char)      : Draws the char(s) on the associated Screen at the given coordinate
+-- Widget:paint(pos, char)      : Draws the character on the associated Screen
+--                                at the given coordinate, using the associated colors
 --
 -- Widget:draw()                : Displays itself on the associated Screen
 --                                WARNING: Subclasses should implement this!
@@ -50,9 +52,10 @@ Widget.__index  = Widget
 
 function Widget:new(pos)
 	return setmetatable({
-		pos_    = pos,
-		screen_ = nil,
-		color_  = colors.white,
+		pos_     = pos,
+		screen_  = nil,
+		fgcolor_ = colors.white,
+		bgcolor_ = colors.black,
 	}, self)
 end
 
@@ -74,8 +77,12 @@ function Widget:move_by(relative_pos)
 	self.pos = self.pos + relative_pos
 end
 
-function Widget:set_color(color)
-	self.color_ = color
+function Widget:set_fgcolor(color)
+	self.fgcolor_ = color
+end
+
+function Widget:set_bgcolor(color)
+	self.bgcolor_ = color
 end
 
 function Widget:screen()
@@ -100,7 +107,7 @@ function Widget:detach(screen)
 end
 
 function Widget:paint(pos, char)
-	self:screen():paint(pos, char, self.color_, colors.black)
+	self:screen():paint(pos, char, self.fgcolor_, self.bgcolor_)
 end
 
 function Widget:draw()

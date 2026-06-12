@@ -48,10 +48,17 @@ function Polyline:add_point(p)
 	table.insert(self.lines_, line)
 end
 
-function Polyline:set_color(color)
-	Widget.set_color(self, color)
+function Polyline:set_fgcolor(color)
+	Widget.set_fgcolor(self, color)
 	for _, line in ipairs(self.lines_) do
-		line:set_color(color)
+		line:set_fgcolor(color)
+	end
+end
+
+function Polyline:set_bgcolor(color)
+	Widget.set_bgcolor(self, color)
+	for _, line in ipairs(self.lines_) do
+		line:set_bgcolor(color)
 	end
 end
 
