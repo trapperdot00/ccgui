@@ -17,10 +17,6 @@
 --
 -- =================== --
 
-local ccexpect  = require("cc.expect")
-local expect    = ccexpect.expect
-local range     = ccexpect.range
-local contracts = require("utils.contracts")
 local Widget    = require("Widgets.Widget")
 local Point     = require("utils.Point")
 
@@ -30,24 +26,12 @@ local Text      = setmetatable({
 }, { __index = Widget })
 Text.__index    = Text
 
-function Text:new(pos, width, height, str, mode, ...)
+function Text:new(pos, width, height, str, mode)
 	local data  = Widget.new(self, pos)
-
-	-- Type-safety bloat
-	expect(2, width, "number")
-	range(width, 0)
-	expect(3, height, "number")
-	range(height, 0)
-	expect(4, str, "string")
-	expect(5, mode, "number", "nil")
-	if mode == nil then mode = Text.trunc end
-	range(mode, 1, 2)
-	contracts.no_trailing(...)
-
 	data.text_   = str
 	data.width_  = width
 	data.height_ = height
-	data.mode    = mode
+	data.mode    = mode or Text.trunc
 	return data
 end
 
@@ -59,8 +43,7 @@ function Text:height()
 	return self.height_
 end
 
-function Text:get_text(...)
-	contracts.no_trailing(...)
+function Text:get_text()
 	return self.text_
 end
 
@@ -158,8 +141,7 @@ local function get_lines(text)
 	return map_lines(text, lines)
 end
 
-function Text:draw(...)
-	contracts.no_trailing(...)
+function Text:draw()
 	for _, line in ipairs(get_lines(self)) do
 		self:paint(line.pos, line.str)
 	end

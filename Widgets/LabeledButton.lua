@@ -24,6 +24,7 @@
 local Button          = require("Widgets.Button")
 local Point           = require("utils.Point")
 local Text            = require("Widgets.Text")
+
 local LabeledButton   = setmetatable({}, { __index = Button })
 LabeledButton.__index = LabeledButton
 

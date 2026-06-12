@@ -15,9 +15,10 @@
 --
 -- ======================
 
-local Widget   = require("Widgets.Widget")
-local Line     = require("Widgets.Line")
-local Polyline = setmetatable({}, { __index = Widget })
+local Widget = require("Widgets.Widget")
+local Line   = require("Widgets.Line")
+
+local Polyline   = setmetatable({}, { __index = Widget })
 Polyline.__index = Polyline
 
 function Polyline:new(p)

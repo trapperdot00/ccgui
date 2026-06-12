@@ -11,6 +11,7 @@
 -- ======================
 
 local Widget = require("Widgets.Widget")
+
 local Mark = setmetatable({}, { __index = Widget })
 Mark.__index = Mark
 
