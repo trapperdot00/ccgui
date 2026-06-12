@@ -54,7 +54,12 @@ local function main()
 		local w = math.random(3, 10)
 		local h = math.random(3, 10)
 		local s = math.random(500, 2000) / 1000
-		local b = bouncer:new(ccgui.Point:new(x, y), x_scale * w, h, screen:width(), screen:height(), s, s, x_scale)
+		local b = bouncer:new(
+			ccgui.Point:new(x, y), x_scale * w, h,
+			screen:width(), screen:height(), s, s, x_scale
+		)
+		local col = 2 ^ math.random(0, 14)
+		b:set_color(col)
 		screen:attach(b)
 		table.insert(bouncers, b)
 	end

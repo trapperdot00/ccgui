@@ -9,66 +9,43 @@
 
 local ccgui = require("ccgui")
 
+-- Get monitor or fallback to terminal
 local function get_monitor()
 	local monitor = peripheral.find("monitor")
 	if monitor == nil then
-		-- Fallback to terminal
 		return term
 	end
 	return monitor
-end
-
--- Execute click callback on pressed button
-local function work(buttons)
-	local event = { os.pullEvent() }
-	if event[1] == "monitor_touch"
-	or event[1] == "mouse_click" then
-		local x = tonumber(event[3])
-		local y = tonumber(event[4])
-		local p = ccgui.Point:new(x, y)
-		for _, button in ipairs(buttons) do
-			-- Find button that was clicked
-			if button:intersects(p) then
-				button:click()
-				break
-			end
-		end
-	end
-end
-
-local function clean_up(buttons)
-	for _, button in ipairs(buttons) do
-		button:del()
-	end
 end
 
 local function main()
 	local screen = ccgui.Screen:new(get_monitor())
 	local should_exit = false
 
-	local str = "Exit"
-	local pos = ccgui.Point:new(
-		screen:width() - str:len() - 1, 1
-	)
-	local width = str:len() + 2
+	local str    = "Exit"
+	local pos    = ccgui.Point:new(screen:width() - str:len() - 1, 1)
+	local width  = str:len() + 2
 	local height = 1
-	local callback = function()
-		should_exit = true
-	end
-
-	local button = ccgui.LabeledButton:new(
-		pos, width, height,
-		callback, str
-	)
+	local work   = function() should_exit = true end
+	local button = ccgui.LabeledButton:new(pos, width, height, work, str)
+	button:set_color(colors.red)
 
 	screen:attach(button)
-
 	while not should_exit do
 		screen:draw()
-		work({ button })
+		local event = { os.pullEvent() }
+		if event[1] == "monitor_touch"
+		or event[1] == "mouse_click" then
+			local x = tonumber(event[3])
+			local y = tonumber(event[4])
+			local p = ccgui.Point:new(x, y)
+			if button:intersects(p) then
+				button:click()
+				break
+			end
+		end
 	end
-
-	clean_up({ button })
+	button:del()
 	screen:del()
 end
 

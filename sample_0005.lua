@@ -23,10 +23,16 @@ local function main()
 		return ccgui.Point:new(x, y)
 	end
 
+	local random_color = function()
+		return 2 ^ math.random(0, 14)
+	end
+
 	screen:attach(poly)
 	while true do
 		screen:draw()
 		poly:add_point(random_point())
+		local last_line = poly:line(poly:line_count())
+		last_line:set_color(random_color())
 		os.sleep(SECONDS_PER_TICK)
 	end
 end

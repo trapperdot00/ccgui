@@ -95,12 +95,8 @@ local function main()
 	local half_screen_width = screen:width() / 2
 
 	-- Both Rectangles are of the same sizes
-	local rect_width = math.floor(
-		screen:width() / 2 * 0.8
-	)
-	local rect_height = math.floor(
-		screen:height() * 0.8
-	)
+	local rect_width = math.floor(screen:width() / 2 * 0.8)
+	local rect_height = math.floor(screen:height() * 0.8)
 
 	-- Both Text widgets are of the same sizes,
 	-- the size to fit perfectly into the
@@ -111,24 +107,23 @@ local function main()
 	-- Rectangle top-left corner coordinates:
 	-- X of centered rectangle inside the
 	-- corresponding screen-half
-	local left_rect_x = 1 +
-		(half_screen_width - rect_width) / 2
-	local right_rect_x = 1 +
-		(3 * half_screen_width - rect_width) / 2
+	local left_rect_x = 1 + (half_screen_width - rect_width) / 2
+	local right_rect_x = 1 + (3 * half_screen_width - rect_width) / 2
 	-- Y is the same for both:
 	-- Y of centered rectangle with given height
-	local rect_y = 
-		1 + (screen:height() - rect_height) / 2
+	local rect_y = 1 + (screen:height() - rect_height) / 2
 
 	-- Rectangle construction
 	local left_rect = ccgui.Rectangle:new(
 		ccgui.Point:new(left_rect_x, rect_y),
 		rect_width, rect_height
 	)
+	left_rect:set_color(colors.blue)
 	local right_rect = ccgui.Rectangle:new(
 		ccgui.Point:new(right_rect_x, rect_y),
 		rect_width, rect_height
 	)
+	right_rect:set_color(colors.red)
 
 	-- String inside of the Text widgets
 	local str, source = read_str()
@@ -153,17 +148,18 @@ local function main()
 		text_width, text_height, str,
 		ccgui.Text.trunc
 	)
+	left_text:set_color(colors.lightGray)
 	local right_text = ccgui.Text:new(
 		ccgui.Point:new(right_rect_x + 1, rect_y + 1),
 		text_width, text_height, str,
 		ccgui.Text.wrap
 	)
+	right_text:set_color(colors.lightGray)
 
 	-- Associate Widgets with the Screen
 	screen:attach(left_text_title)
 	screen:attach(left_rect)
 	screen:attach(left_text)
-
 	screen:attach(right_text_title)
 	screen:attach(right_rect)
 	screen:attach(right_text)
