@@ -16,8 +16,8 @@
 --
 -- ======================
 
-local Widget   = require("Widgets.Widget")
-local Point    = require("utils.Point")
+local Widget   = require("ccgui.Widgets.Widget")
+local Point    = require("ccgui.Point")
 
 local Function = setmetatable({}, { __index = Widget })
 Function.__index = Function

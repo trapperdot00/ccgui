@@ -31,9 +31,9 @@
 --
 -- ======================
 
-local Widget    = require("Widgets.Widget")
-local Point     = require("utils.Point")
-local Rectangle = require("Widgets.Rectangle")
+local Widget    = require("ccgui.Widgets.Widget")
+local Point     = require("ccgui.Point")
+local Rectangle = require("ccgui.Widgets.Rectangle")
 
 local Button    = setmetatable({}, { __index = Widget })
 Button.__index  = Button

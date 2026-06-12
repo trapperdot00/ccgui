@@ -10,7 +10,7 @@
 --
 -- ======================
 
-local Widget = require("Widgets.Widget")
+local Widget = require("ccgui.Widgets.Widget")
 
 local Mark = setmetatable({}, { __index = Widget })
 Mark.__index = Mark

@@ -6,15 +6,15 @@
 --
 
 return {
-	Point         = require("utils.Point"),
-	Screen        = require("utils.Screen"),
-	Button        = require("Widgets.Button"),
-	Function      = require("Widgets.Function"),
-	LabeledButton = require("Widgets.LabeledButton"),
-	Line          = require("Widgets.Line"),
-	Mark          = require("Widgets.Mark"),
-	Polyline      = require("Widgets.Polyline"),
-	Rectangle     = require("Widgets.Rectangle"),
-	Text          = require("Widgets.Text"),
-	Widget        = require("Widgets.Widget"),
+	Point         = require("ccgui.Point"),
+	Screen        = require("ccgui.Screen"),
+	Button        = require("ccgui.Widgets.Button"),
+	Function      = require("ccgui.Widgets.Function"),
+	LabeledButton = require("ccgui.Widgets.LabeledButton"),
+	Line          = require("ccgui.Widgets.Line"),
+	Mark          = require("ccgui.Widgets.Mark"),
+	Polyline      = require("ccgui.Widgets.Polyline"),
+	Rectangle     = require("ccgui.Widgets.Rectangle"),
+	Text          = require("ccgui.Widgets.Text"),
+	Widget        = require("ccgui.Widgets.Widget"),
 }

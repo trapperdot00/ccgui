@@ -17,8 +17,8 @@
 --
 -- ======================
 
-local Widget = require("Widgets.Widget")
-local Point  = require("utils.Point")
+local Widget = require("ccgui.Widgets.Widget")
+local Point  = require("ccgui.Point")
 
 local Line   = setmetatable({}, { __index = Widget })
 Line.__index = Line

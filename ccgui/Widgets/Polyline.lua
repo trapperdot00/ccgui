@@ -15,8 +15,8 @@
 --
 -- ======================
 
-local Widget = require("Widgets.Widget")
-local Line   = require("Widgets.Line")
+local Widget = require("ccgui.Widgets.Widget")
+local Line   = require("ccgui.Widgets.Line")
 
 local Polyline   = setmetatable({}, { __index = Widget })
 Polyline.__index = Polyline
