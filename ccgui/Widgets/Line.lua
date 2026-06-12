@@ -33,6 +33,17 @@ function Line:pos2()
 	return self.pos2_
 end
 
+function Line:move_to(absolute_pos)
+	local offset = absolute_pos - self.pos_
+	self.pos_  = absolute_pos
+	self.pos2_ = self.pos2_ + offset
+end
+
+function Line:move_by(relative_pos)
+	self.pos_  = self.pos_  + relative_pos
+	self.pos2_ = self.pos2_ + relative_pos
+end
+
 function Line:draw()
     local x0 = self:pos().x
     local y0 = self:pos().y
