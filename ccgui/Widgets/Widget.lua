@@ -74,7 +74,7 @@ function Widget:move_to(absolute_pos)
 end
 
 function Widget:move_by(relative_pos)
-	self.pos = self.pos + relative_pos
+	self.pos_ = self.pos_ + relative_pos
 end
 
 function Widget:set_fgcolor(color)
