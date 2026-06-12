@@ -29,6 +29,8 @@
 -- Widget:move_by(relative_pos) : Moves the Widget by an offset
 --                                defined by an instance of the type Point
 --
+-- Widget:set_color(color)      : Set the Widget's color
+--
 -- Widget:screen()              : Returns the associated Screen, or nil if none
 --
 -- Widget:attach(screen)        : Establishes a one-way connection to a screen
@@ -50,6 +52,7 @@ function Widget:new(pos)
 	return setmetatable({
 		pos_    = pos,
 		screen_ = nil,
+		color_  = colors.white,
 	}, self)
 end
 
@@ -67,8 +70,12 @@ function Widget:move_to(absolute_pos)
 	self.pos_ = absolute_pos
 end
 
-function Widget:move_by(relative_pos, ...)
+function Widget:move_by(relative_pos)
 	self.pos = self.pos + relative_pos
+end
+
+function Widget:set_color(color)
+	self.color_ = color
 end
 
 function Widget:screen()
@@ -93,11 +100,13 @@ function Widget:detach(screen)
 end
 
 function Widget:paint(pos, char)
-	self:screen():monitor().setCursorPos(pos.x, pos.y)
-	self:screen():monitor().write(char)
+	local gui = self:screen():monitor()
+	gui.setCursorPos(pos.x, pos.y)
+	gui.setTextColor(self.color_)
+	gui.write(char)
 end
 
-function Widget:draw(...)
+function Widget:draw()
 	error("Widget:draw() must be implemented in derived classes.", 0)
 end
 

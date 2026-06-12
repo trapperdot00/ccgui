@@ -43,6 +43,11 @@ function LabeledButton:new(pos, width, height, callback, label)
 	return data
 end
 
+function LabeledButton:set_color(color)
+	Button.set_color(self, color)
+	self.text_:set_color(color)
+end
+
 function LabeledButton:attach(screen)
 	Button.attach(self, screen)
 	self.text_:attach(screen)

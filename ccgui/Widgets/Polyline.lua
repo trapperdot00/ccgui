@@ -7,6 +7,8 @@
 -- ==== Interface ==== --
 --
 -- Polyline:new(p)         : Constructs a Polyline with the given Point as its first coordinate
+-- Polyline:line_count()   : Returns the count of lines
+-- Polyline:line(n)        : Returns the nth line
 -- Polyline:add_point(p)   : Adds a new Point
 --
 -- Polyline:draw()
@@ -27,6 +29,14 @@ function Polyline:new(p)
 	return data
 end
 
+function Polyline:line_count()
+	return #self.lines_
+end
+
+function Polyline:line(n)
+	return self.lines_[n]
+end
+
 function Polyline:add_point(p)
 	local line
 	if #self.lines_ == 0 then
@@ -36,6 +46,13 @@ function Polyline:add_point(p)
 	end
 	line.screen_ = self:screen()
 	table.insert(self.lines_, line)
+end
+
+function Polyline:set_color(color)
+	Widget.set_color(self, color)
+	for _, line in ipairs(self.lines_) do
+		line:set_color(color)
+	end
 end
 
 function Polyline:attach(screen)
