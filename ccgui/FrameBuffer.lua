@@ -47,7 +47,13 @@ local function pos_to_index(fb, pos)
 	return (pos.y - 1) * fb:width() + pos.x
 end
 
+local function pos_out_of_range(fb, pos)
+	return pos.x < 1 or pos.x > fb:width()
+		or pos.y < 1 or pos.y > fb:height()
+end
+
 function FrameBuffer:paint(pos, char, fgcolor, bgcolor)
+	if pos_out_of_range(self, pos) then return end
 	local i = pos_to_index(self, pos)
 	self.data_[i] = {
 		char = char,
