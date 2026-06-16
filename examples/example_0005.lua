@@ -7,6 +7,7 @@
 --  - Point
 --  - Polyline
 
+package.path = package.path .. ";../?.lua"
 local ccgui = require("ccgui")
 
 local TICKS_PER_SECOND = 20
@@ -32,7 +33,10 @@ local function main()
 		screen:draw()
 		poly:add_point(random_point())
 		local last_line = poly:line(poly:line_count())
-		last_line:set_color(random_color())
+		local color = random_color()
+		last_line:set_fgcolor(color)
+		last_line:set_bgcolor(color)
+		poly:move_by(ccgui.Point:new(1, 0))
 		os.sleep(SECONDS_PER_TICK)
 	end
 end

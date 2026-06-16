@@ -7,6 +7,7 @@
 --  - Screen
 --  - LabeledButton (Widget)
 
+package.path = package.path .. ";../?.lua"
 local ccgui = require("ccgui")
 
 -- Get monitor or fallback to terminal
@@ -28,7 +29,8 @@ local function main()
 	local height = 1
 	local work   = function() should_exit = true end
 	local button = ccgui.LabeledButton:new(pos, width, height, work, str)
-	button:set_color(colors.red)
+	button:set_fgcolor(colors.black)
+	button:set_bgcolor(colors.white)
 
 	screen:attach(button)
 	while not should_exit do

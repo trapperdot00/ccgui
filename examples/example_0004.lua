@@ -1,3 +1,4 @@
+package.path = package.path .. ";../?.lua"
 local ccgui = require("ccgui")
 
 local function get_monitor()
@@ -59,7 +60,8 @@ local function main()
 			screen:width(), screen:height(), s, s, x_scale
 		)
 		local col = 2 ^ math.random(0, 14)
-		b:set_color(col)
+		b:set_fgcolor(col)
+		b:set_bgcolor(col)
 		screen:attach(b)
 		table.insert(bouncers, b)
 	end

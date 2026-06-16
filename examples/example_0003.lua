@@ -2,6 +2,7 @@
 -- Plotting the x^3 function
 --
 
+package.path = package.path .. ";../?.lua"
 local ccgui = require("ccgui")
 
 local function main()
@@ -22,7 +23,7 @@ local function main()
 		ccgui.Point:new(1, center_y),
 		ccgui.Point:new(screen:width(), center_y)
 	)
-	x_line:set_color(colors.lightGray)
+	x_line:set_fgcolor(colors.lightGray)
 	screen:attach(x_line)
 
 	-- The y-axis
@@ -30,7 +31,7 @@ local function main()
 		ccgui.Point:new(center_x, 1),
 		ccgui.Point:new(center_x, screen:height())
 	)
-	y_line:set_color(colors.lightGray)
+	y_line:set_fgcolor(colors.lightGray)
 	screen:attach(y_line)
 
 	local pos     = ccgui.Point:new(center_x, center_y)
@@ -43,7 +44,8 @@ local function main()
 	local func = ccgui.Function:new(
 		pos, f, start_x, end_x, step, scale
 	)
-	func:set_color(colors.yellow)
+	func:set_fgcolor(colors.yellow)
+	func:set_bgcolor(colors.gray)
 	screen:attach(func)
 
 	screen:draw()

@@ -10,6 +10,7 @@
 --  - Text (Widget)
 --
 
+package.path = package.path .. ";../?.lua"
 local ccgui = require("ccgui")
 
 local function clamp(x, min, max)
@@ -118,12 +119,12 @@ local function main()
 		ccgui.Point:new(left_rect_x, rect_y),
 		rect_width, rect_height
 	)
-	left_rect:set_color(colors.blue)
+	left_rect:set_bgcolor(colors.cyan)
 	local right_rect = ccgui.Rectangle:new(
 		ccgui.Point:new(right_rect_x, rect_y),
 		rect_width, rect_height
 	)
-	right_rect:set_color(colors.red)
+	right_rect:set_bgcolor(colors.purple)
 
 	-- String inside of the Text widgets
 	local str, source = read_str()
@@ -135,11 +136,13 @@ local function main()
 		rect_width, 1,
 		"Line-truncating (" .. source .. ")"
 	)
+	left_text_title:set_bgcolor(colors.cyan)
 	local right_text_title = ccgui.Text:new(
 		ccgui.Point:new(right_rect_x, rect_y - 1),
 		rect_width, 1,
 		"Line-wrapping (" .. source .. ")"
 	)
+	right_text_title:set_bgcolor(colors.purple)
 
 	-- Text Widgets inside Rectangles
 	-- (first truncates, second wraps lines)
@@ -148,13 +151,13 @@ local function main()
 		text_width, text_height, str,
 		ccgui.Text.trunc
 	)
-	left_text:set_color(colors.lightGray)
+	left_text:set_fgcolor(colors.lightGray)
 	local right_text = ccgui.Text:new(
 		ccgui.Point:new(right_rect_x + 1, rect_y + 1),
 		text_width, text_height, str,
 		ccgui.Text.wrap
 	)
-	right_text:set_color(colors.lightGray)
+	right_text:set_fgcolor(colors.lightGray)
 
 	-- Associate Widgets with the Screen
 	screen:attach(left_text_title)
